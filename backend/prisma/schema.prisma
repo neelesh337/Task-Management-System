@@ -1,0 +1,117 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  title     String?
+  username  String?
+  avatar    String?
+  role      String   @default("Member")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Workspace {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  ownerId     String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  projects    Project[]
+  tasks       Task[]
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  priority    String   @default("Medium") // High, Medium, Low, Urgent, No Priority
+  leadName    String?  @default("Dexter")
+  dueDate     String?  // e.g. "12 Sep 2026"
+  status      String   @default("Active")
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id           String        @id @default(uuid())
+  title        String
+  description  String?
+  priority     String        @default("Medium") // Urgent, High, Medium, Low, No Priority
+  status       String        @default("To Do")  // To Do, Doing, Completed, On Hold, Backlog
+  dueDate      String?       // e.g. "29 Jul" or "12 Sep 2026"
+  reporterName String?       @default("Designer")
+  order        Int           @default(0)
+  projectId    String?
+  project      Project?      @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  workspaceId  String
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  subtasks     Subtask[]
+  labels       TaskLabel[]
+  members      TaskMember[]
+  comments     Comment[]
+  activities   TaskActivity[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Subtask {
+  id        String   @id @default(uuid())
+  title     String
+  priority  String   @default("Medium")
+  dueDate   String?
+  status    String   @default("To Do")
+  assignee  String?
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TaskLabel {
+  id        String @id @default(uuid())
+  taskId    String
+  labelName String
+  task      Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model TaskMember {
+  id           String  @id @default(uuid())
+  taskId       String
+  memberName   String
+  memberAvatar String?
+  task         Task    @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  content    String
+  userName   String
+  userAvatar String?
+  taskId     String
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+}
+
+model TaskActivity {
+  id        String   @id @default(uuid())
+  taskId    String
+  user      String
+  action    String
+  details   String?
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
