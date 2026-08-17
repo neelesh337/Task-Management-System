@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #fcfcfd;
+    --bg-surface: #ffffff;
+    --bg-sidebar: #f8f9fa;
+    --bg-hover: #f1f5f9;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    --border-subtle: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    /* Accent Defaults (Blue) */
+    --accent-50: #eff6ff;
+    --accent-100: #dbeafe;
+    --accent-500: #3b82f6;
+    --accent-600: #2563eb;
+    --accent-700: #1d4ed8;
+  }
+
+  .dark {
+    --bg-main: #09090b;
+    --bg-surface: #18181b;
+    --bg-sidebar: #121215;
+    --bg-hover: #27272a;
+    --bg-card: #18181b;
+    --border-color: #27272a;
+    --border-subtle: #1f1f23;
+    --text-primary: #f8fafc;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+  }
+
+  /* Color presets */
+  [data-color-mode="Amber"] {
+    --accent-50: #fffbe6;
+    --accent-100: #fef3c7;
+    --accent-500: #f59e0b;
+    --accent-600: #d97706;
+    --accent-700: #b45309;
+  }
+
+  [data-color-mode="Blue"] {
+    --accent-50: #eff6ff;
+    --accent-100: #dbeafe;
+    --accent-500: #3b82f6;
+    --accent-600: #2563eb;
+    --accent-700: #1d4ed8;
+  }
+
+  [data-color-mode="Pink"] {
+    --accent-50: #fdf2f8;
+    --accent-100: #fce7f3;
+    --accent-500: #ec4899;
+    --accent-600: #db2777;
+    --accent-700: #be185d;
+  }
+
+  [data-color-mode="Rose"] {
+    --accent-50: #fff1f2;
+    --accent-100: #ffe4e6;
+    --accent-500: #f43f5e;
+    --accent-600: #e11d48;
+    --accent-700: #be123c;
+  }
+
+  [data-color-mode="Emerald"] {
+    --accent-50: #ecfdf5;
+    --accent-100: #d1fae5;
+    --accent-500: #10b981;
+    --accent-600: #059669;
+    --accent-700: #047857;
+  }
+
+  [data-color-mode="Black"] {
+    --accent-50: #f4f4f5;
+    --accent-100: #e4e4e7;
+    --accent-500: #18181b;
+    --accent-600: #09090b;
+    --accent-700: #000000;
+  }
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.4);
+}
